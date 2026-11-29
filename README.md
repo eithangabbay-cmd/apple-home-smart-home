@@ -8,7 +8,7 @@ I planned and built a multi-vendor smart-home system around **Apple Home**, usin
 
 ## Project in Practice: Apple Home Dashboard
 
-<img src="assets/apple-home-dashboard.png" alt="Real Apple Home dashboard showing integrated lighting, motorized shutters, air conditioning and connected devices" width="850">
+<img src="assets/apple-home-dashboard-2.png" alt="Real Apple Home dashboard showing integrated lighting, motorized shutters, air conditioning and connected devices" width="850">
 
 *Figure 1 — Actual Apple Home dashboard (Hebrew interface). The complete view includes lighting, motorized shutters, air conditioning, a smart boiler switch, a connected robot vacuum, and a smart door lock. It illustrates unified control and monitoring of devices from different manufacturers; it does not mean every device is a Shelly or Sonoff product.*
 
