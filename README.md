@@ -6,6 +6,24 @@ I planned and built a multi-vendor smart-home system around **Apple Home**, usin
 
 > **Project scope:** This is a real-world **system integration and configuration** project, **not** a custom app, firmware, PCB, or from-scratch software development project. This repository documents the engineering approach rather than presenting code that I did not write. It is an independent project, not affiliated with Apple, Shelly, or Sonoff.
 
+## Real System Screenshots
+
+These are **screenshots from my own smart-home installation**, not stock images. They illustrate the practical result of integrating connected devices and configuring everyday control through Apple Home.
+
+### Unified Apple Home Dashboard
+
+![Apple Home smart-home dashboard](assets/apple-home-dashboard.png)
+
+*Actual Apple Home dashboard showing a unified interface for lighting, motorized shutters, climate control, and other connected home functions. The interface is displayed in Hebrew.*
+
+### Rule-Based Automations
+
+![Apple Home automations](assets/apple-home-automations.png)
+
+*Actual automation configuration screen, illustrating alarm-related and presence-based triggers. Some automations shown are disabled; the image documents configuration examples rather than claiming that every routine is currently active.*
+
+**Engineering focus:** The technical work behind these screens was studying the electrical and configuration behavior of Shelly and Sonoff devices, connecting supported functions into an Apple Home-centered system, and making the system practical to use. No custom application or firmware was developed.
+
 ## Motivation
 
 I wanted to build a home where different connected products behave like parts of one system. Rather than treating each module as an isolated gadget, I worked to understand how electrical devices, physical controls, device settings, network connectivity, and the Apple Home experience fit together.
