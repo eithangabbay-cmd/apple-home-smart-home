@@ -2,7 +2,7 @@
 
 ## Screenshots included in this repository
 
-- [`apple-home-dashboard.png`](apple-home-dashboard.png) — Actual Apple Home dashboard from this installation, illustrating unified control of home devices.
+- [`apple-home-dashboard-2.png`](apple-home-dashboard-2.png) — Actual Apple Home dashboard from this installation, illustrating unified control of home devices.
 - [`apple-home-automations.png`](apple-home-automations.png) — Actual Apple Shortcuts automations list, illustrating iPhone alarm triggers and home arrival/departure conditions using iPhone location services and relevant Find My / Share My Location settings.
 
 These images illustrate the real system; **they do not represent original software development**. Some automations in the screenshot are disabled.
