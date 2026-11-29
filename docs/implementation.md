@@ -16,7 +16,15 @@ I brought supported home functions together around Apple Home. Integration metho
 
 ## 4. Configure automation and control
 
-I configured rule-based automations and considered how app-based and physical controls should coexist for lights, shutters and climate control.
+I configured event-driven automations using Apple's Home and Shortcuts ecosystem, including:
+
+- **iPhone alarm-clock triggers** for wake-up and morning-routine scenarios.
+- **Household arrival/departure conditions**, including when the first person arrives or the last person leaves home.
+- **Location-aware presence**, relying on iPhone Location Services (GPS-based geofencing) and Apple location-sharing settings associated with Find My / Share My Location.
+
+I considered how app-based and physical controls should coexist for lights, shutters and climate control. These rules were configured with Apple's built-in automation interfaces; **I did not write a custom automation app or GPS service**. The screenshot shows both enabled and disabled rules and does not prove the exact action list inside each automation.
+
+The automation screenshot is available in [the main README](../README.md#trigger-based-automation-alarm-and-iphone-location).
 
 ## 5. Troubleshoot
 
