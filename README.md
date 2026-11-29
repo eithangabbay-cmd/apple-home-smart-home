@@ -6,23 +6,13 @@ I planned and built a multi-vendor smart-home system around **Apple Home**, usin
 
 > **Project scope:** This is a real-world **system integration and configuration** project, **not** a custom app, firmware, PCB, or from-scratch software development project. This repository documents the engineering approach rather than presenting code that I did not write. It is an independent project, not affiliated with Apple, Shelly, or Sonoff.
 
-## Real System Screenshots
+## Project in Practice: Apple Home Dashboard
 
-These are **screenshots from my own smart-home installation**, not stock images. They illustrate the practical result of integrating connected devices and configuring everyday control through Apple Home.
+<img src="assets/apple-home-dashboard.png" alt="Real Apple Home dashboard showing integrated lighting, motorized shutters, air conditioning and connected devices" width="850">
 
-### Unified Apple Home Dashboard
+*Figure 1 — Actual screenshot of my Apple Home dashboard (Hebrew interface). This is the integrated control layer of the system I built, where lighting, shutters, air conditioning and other devices are accessible through one interface. Shelly and Sonoff components are part of the underlying hardware integration.*
 
-![Apple Home smart-home dashboard](assets/apple-home-dashboard.png)
-
-*Actual Apple Home dashboard showing a unified interface for lighting, motorized shutters, climate control, and other connected home functions. The interface is displayed in Hebrew.*
-
-### Rule-Based Automations
-
-![Apple Home automations](assets/apple-home-automations.png)
-
-*Actual automation configuration screen, illustrating alarm-related and presence-based triggers. Some automations shown are disabled; the image documents configuration examples rather than claiming that every routine is currently active.*
-
-**Engineering focus:** The technical work behind these screens was studying the electrical and configuration behavior of Shelly and Sonoff devices, connecting supported functions into an Apple Home-centered system, and making the system practical to use. No custom application or firmware was developed.
+The screenshot shows the **user-facing result** of bringing components from different manufacturers into a usable, unified system. It does not represent custom software that I wrote.
 
 ## Motivation
 
@@ -34,11 +24,27 @@ I wanted to build a home where different connected products behave like parts of
 - **Electrical-side learning:** Studied the modules' operating principles, relevant electrical connections, and interaction with existing switches and controlled equipment.
 - **Software-side learning:** Learned device configuration, supported functions, ecosystem compatibility, and app-based control.
 - **Home functions:** Integrated control of lighting, motorized shutters, and climate control.
-- **Automation:** Configured rule-based behavior for more convenient daily use.
+- **Automation:** Configured alarm-triggered and iPhone location/presence-triggered rules through Apple Home and Shortcuts for more convenient daily use.
 - **Practical usability:** Considered physical/manual switches as well as app-based and remote control.
 - **Troubleshooting:** Worked through connectivity, configuration, and interoperability issues.
 
 The exact models and connection methods differ across devices and are intentionally not generalized here. Some functions may depend on vendor-specific integrations or compatibility layers; this repository does not assert a single protocol for every device.
+
+## Trigger-Based Automation: Alarm and iPhone Location
+
+<img src="assets/apple-home-automations.png" alt="Actual Apple Shortcuts automation screen, with alarm-clock and arrival/departure triggers" width="420">
+
+*Figure 2 — Actual automation list from Apple's Shortcuts app (Hebrew interface), showing examples of the conditional routines I configured.*
+
+I created **event-driven conditions** using built-in Apple automation tools rather than writing a custom app:
+
+- **Alarm-clock triggers:** Automations associated with iPhone alarms, including wake-up and morning-routine alarms.
+- **Home arrival and departure triggers:** Automations based on household presence, such as **when the last person leaves home** or **when the first person arrives home**.
+- **iPhone location awareness:** The location-based conditions use Apple's iPhone **Location Services / GPS-based geofencing** and relevant **Find My / Share My Location** settings to determine presence. Find My supports location sharing; the automation rules themselves are configured through Apple's Home and Shortcuts ecosystem, **not by coding a GPS-tracking application**.
+
+Some routines in this screenshot are **disabled**. The image demonstrates the triggers and conditions I configured, not that every visible automation was enabled at the time of capture. It also does not document the specific actions executed by each routine.
+
+**Engineering significance:** I combined physical-device integration with event-based control logic, using both time/event triggers and location/presence conditions to automate everyday interactions.
 
 ## System architecture
 
