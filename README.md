@@ -10,7 +10,7 @@ I planned and built a multi-vendor smart-home system around **Apple Home**, usin
 
 <img src="assets/apple-home-dashboard.png" alt="Real Apple Home dashboard showing integrated lighting, motorized shutters, air conditioning and connected devices" width="850">
 
-*Figure 1 — Actual screenshot of my Apple Home dashboard (Hebrew interface). This is the integrated control layer of the system I built, where lighting, shutters, air conditioning and other devices are accessible through one interface. Shelly and Sonoff components are part of the underlying hardware integration.*
+*Figure 1 — Actual Apple Home dashboard (Hebrew interface). The complete view includes lighting, motorized shutters, air conditioning, a smart boiler switch, a connected robot vacuum, and a smart door lock. It illustrates unified control and monitoring of devices from different manufacturers; it does not mean every device is a Shelly or Sonoff product.*
 
 The screenshot shows the **user-facing result** of bringing components from different manufacturers into a usable, unified system. It does not represent custom software that I wrote.
 
