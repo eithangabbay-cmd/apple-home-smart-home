@@ -1,0 +1,8 @@
+# Local development and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.env
+.env.*
