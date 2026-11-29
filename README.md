@@ -46,6 +46,20 @@ Some routines in this screenshot are **disabled**. The image demonstrates the tr
 
 **Engineering significance:** I combined physical-device integration with event-based control logic, using both time/event triggers and location/presence conditions to automate everyday interactions.
 
+## Smart Water Heater — Electrical Panel Integration
+
+<img src="assets/IMG_1031.jpeg" alt="Original photograph of the Sonoff DIN-rail smart controller in the home's electrical distribution board" width="520">
+
+*Figure 3 — My actual electrical-panel photo showing the Sonoff DIN-rail smart controller used for smart water-heater control. The electrical work was performed by an electrician.*
+
+This was one of the more challenging parts of the project. I initially avoided working around the electrical distribution board, then independently researched how residential panels and their protective and switching devices are organized, and explored how a smart controller could fit into the existing water-heating system.
+
+- **Independent technical research:** Studied the relevant components, their functions, and Sonoff DIN-rail controller integration.
+- **Safety-conscious planning:** Recognized the risks of making modifications inside an electrical distribution board and **arranged for an electrician to carry out the electrical installation**, rather than performing it myself.
+- **Smart-home integration:** Configured the installed controller for remote water-heater control and inclusion in the broader home automation setup.
+
+**Engineering lesson:** Integrating a physical device into a smart-home system involves understanding the electrical environment, selecting an appropriate integration approach, and knowing when a task requires a qualified professional. This is a project showcase, not wiring guidance or an installation tutorial.
+
 ## System architecture
 
 ```mermaid
