@@ -1,117 +1,103 @@
 # Apple Home Smart Home — Shelly & Sonoff Integration
 
-**Independent electrical engineering project · Hardware–software integration · Smart-home automation**
+**Personal engineering project | Commercial device integration, troubleshooting and local-network diagnostics**
 
-I planned and built a multi-vendor smart-home system around **Apple Home**, using smart-control modules from **Shelly** and **Sonoff**. I learned how the devices work at the electrical and software-configuration levels, integrated their supported functions into a unified home-control experience, and configured automation and everyday control.
+I integrated smart-control modules from multiple vendors into an **Apple Home-centered** home setup. The practical work was configuration, system integration and troubleshooting—not custom PCB or firmware development. This repo documents one real incident and adds a small **read-only Python diagnostics utility**.
 
-> **Project scope:** This is a real-world **system integration and configuration** project, **not** a custom app, firmware, PCB, or from-scratch software development project. This repository documents the engineering approach rather than presenting code that I did not write. It is an independent project, not affiliated with Apple, Shelly, or Sonoff.
+## What it looks like
 
-## Project in Practice: Apple Home Dashboard
+<img src="assets/apple-home-dashboard-2.png" alt="My Apple Home dashboard with lights, shutters, AC, boiler and other connected devices" width="780">
 
-<img src="assets/apple-home-dashboard-2.png" alt="Real Apple Home dashboard showing integrated lighting, motorized shutters, air conditioning and connected devices" width="850">
+*Actual Apple Home dashboard. Devices visible here come from different brands; they do not all connect through Shelly or Sonoff.*
 
-*Figure 1 — Actual Apple Home dashboard (Hebrew interface). The complete view includes lighting, motorized shutters, air conditioning, a smart boiler switch, a connected robot vacuum, and a smart door lock. It illustrates unified control and monitoring of devices from different manufacturers; it does not mean every device is a Shelly or Sonoff product.*
+## A real troubleshooting case: shutters offline in Apple Home
 
-The screenshot shows the **user-facing result** of bringing components from different manufacturers into a usable, unified system. It does not represent custom software that I wrote.
+**Symptom:** Most motorized shutters stopped responding in Apple Home, while the wall switches still operated them. One shutter continued to respond normally.
 
-## Motivation
+**How I isolated it:**
+1. **Local electrical control still worked** → the shutters and physical switch path were operational, so the fault was less likely to be the motor or the mains feed.
+2. **Failure was seen in Apple Home, not at the switch** → investigated the smart-control / connectivity layer.
+3. **Router restart did not fix the problem** → a general router reboot alone was insufficient.
+4. **Restarting the affected smart-control module restored operation** → a device-side restart was the effective recovery in this incident.
 
-I wanted to build a home where different connected products behave like parts of one system. Rather than treating each module as an isolated gadget, I worked to understand how electrical devices, physical controls, device settings, network connectivity, and the Apple Home experience fit together.
+**Outcome:** Apple Home shutter control returned after the module restart.
 
-## What I implemented
+**What this proves—and does not:** This was a practical isolation and recovery process. It does **not** establish the underlying root cause (firmware, integration or network state would need additional logs and controlled tests).
 
-- **Multi-vendor integration:** Configured and integrated Shelly and Sonoff smart-home components in an Apple Home-centered setup.
-- **Electrical-side learning:** Studied the modules' operating principles, relevant electrical connections, and interaction with existing switches and controlled equipment.
-- **Software-side learning:** Learned device configuration, supported functions, ecosystem compatibility, and app-based control.
-- **Home functions:** Integrated control of lighting, motorized shutters, and climate control.
-- **Automation:** Configured alarm-triggered and iPhone location/presence-triggered rules through Apple Home and Shortcuts for more convenient daily use.
-- **Practical usability:** Considered physical/manual switches as well as app-based and remote control.
-- **Troubleshooting:** Worked through connectivity, configuration, and interoperability issues.
+See the [troubleshooting case study](docs/challenges-and-lessons.md).
 
-The exact models and connection methods differ across devices and are intentionally not generalized here. Some functions may depend on vendor-specific integrations or compatibility layers; this repository does not assert a single protocol for every device.
+## Hardware inventory (reported devices)
 
-## Trigger-Based Automation: Alarm and iPhone Location
+| Device | Role | Confidence / integration note |
+| --- | --- | --- |
+| **Shelly 2PM shutter controller** | Motorized shutter control | Reported installed; exact revision/firmware and Apple Home connection path not yet verified |
+| **Sonoff MINI R4M** | Smart lighting / switch control | Reported device; whether paired via Matter to Apple Home must be checked on-site |
+| **Sonoff 2-gang smart switch (Duo / 2GS)** | Two-channel lighting | Reported configuration work; precise SKU and Apple Home route unverified |
+| **Sonoff DIN-rail controller** | Water-heater switching | Actual photo below; electrical installation done by an electrician; exact SKU not recorded |
+| **Sensibo** | Air-conditioning interface | Reported existing home device; Apple Home route not verified here |
 
-<img src="assets/apple-home-automations.png" alt="Actual Apple Shortcuts automation screen, with alarm-clock and arrival/departure triggers" width="420">
+Other items visible in the dashboard (such as a robot vacuum and smart lock) are part of the wider system but are **not** claimed as custom integrations or assigned unverified protocols.
 
-*Figure 2 — Actual automation list from Apple's Shortcuts app (Hebrew interface), showing examples of the conditional routines I configured.*
-
-I created **event-driven conditions** using built-in Apple automation tools rather than writing a custom app:
-
-- **Alarm-clock triggers:** Automations associated with iPhone alarms, including wake-up and morning-routine alarms.
-- **Home arrival and departure triggers:** Automations based on household presence, such as **when the last person leaves home** or **when the first person arrives home**.
-- **iPhone location awareness:** The location-based conditions use Apple's iPhone **Location Services / GPS-based geofencing** and relevant **Find My / Share My Location** settings to determine presence. Find My supports location sharing; the automation rules themselves are configured through Apple's Home and Shortcuts ecosystem, **not by coding a GPS-tracking application**.
-
-Some routines in this screenshot are **disabled**. The image demonstrates the triggers and conditions I configured, not that every visible automation was enabled at the time of capture. It also does not document the specific actions executed by each routine.
-
-**Engineering significance:** I combined physical-device integration with event-based control logic, using both time/event triggers and location/presence conditions to automate everyday interactions.
-
-## Smart Water Heater — Electrical Panel Integration
-
-<img src="assets/IMG_1031.jpeg" alt="Original photograph of the Sonoff DIN-rail smart controller in the home's electrical distribution board" width="520">
-
-*Figure 3 — My actual electrical-panel photo showing the Sonoff DIN-rail smart controller used for smart water-heater control. The electrical work was performed by an electrician.*
-
-This was one of the more challenging parts of the project. I initially avoided working around the electrical distribution board, then independently researched how residential panels and their protective and switching devices are organized, and explored how a smart controller could fit into the existing water-heating system.
-
-- **Independent technical research:** Studied the relevant components, their functions, and Sonoff DIN-rail controller integration.
-- **Safety-conscious planning:** Recognized the risks of making modifications inside an electrical distribution board and **arranged for an electrician to carry out the electrical installation**, rather than performing it myself.
-- **Smart-home integration:** Configured the installed controller for remote water-heater control and inclusion in the broader home automation setup.
-
-**Engineering lesson:** Integrating a physical device into a smart-home system involves understanding the electrical environment, selecting an appropriate integration approach, and knowing when a task requires a qualified professional. This is a project showcase, not wiring guidance or an installation tutorial.
-
-## System architecture
+## System block diagram
 
 ```mermaid
-flowchart TD
-    User[Home user]
-    UI[Apple Home interface]
-    CFG[Vendor configuration and integration]
-    SH[Shelly components]
-    SO[Sonoff components]
-    LOAD[Home functions: lights / shutters / climate control]
-    SW[Physical switches and local controls]
-
-    User --> UI
-    User --> SW
-    UI --> CFG
-    CFG --> SH
-    CFG --> SO
-    SH --> LOAD
-    SO --> LOAD
-    SW -. local operation .-> LOAD
+flowchart TB
+    P["User / iPhone"] --> H["Apple Home app"]
+    P --> S["Physical wall switches"]
+    H --> A["Apple Home integration layer"]
+    N["Home Wi-Fi / LAN"] --- A
+    A -. "Model-specific route to confirm" .-> SH["Shelly 2PM: shutters"]
+    A -. "Matter pairing, if enabled / to confirm" .-> SM["Sonoff MINI R4M: lights"]
+    A -. "Integration route to confirm" .-> SD["Sonoff 2-gang: lights"]
+    A -. "Integration route to confirm" .-> B["Sonoff DIN-rail: boiler"]
+    A -. "Integration route to confirm" .-> AC["Sensibo: A/C"]
+    S --> SH
+    S --> SM
+    S --> SD
 ```
 
-*Conceptual functional diagram only. It is neither an electrical wiring diagram nor an exact statement of each device's network route.*
+**Legend:** Solid arrows = user interface or known local-control relationship; dotted arrows = integration paths that must still be checked (native Matter, HomeKit, compatible bridge or other supported route). **Wi-Fi/LAN is the home network, not proof of any particular Apple Home pairing protocol.** This is a *logical communication diagram*, not a wiring plan.
 
-## Engineering skills demonstrated
+[Architecture details and connection-path checklist](docs/system-architecture.md)
 
-| Area | How it applied |
-| --- | --- |
-| Independent learning | Studied unfamiliar components from electrical connections through software behavior |
-| Hardware–software integration | Combined physical smart-control modules with configuration and control software |
-| Systems thinking | Treated separate devices and controls as one usable home system |
-| Automation logic | Configured rules and interactions without claiming custom application code |
-| Troubleshooting | Isolated problems across local operation, device configuration, connectivity, and app behavior |
-| User experience | Balanced smartphone control with practical, familiar wall-switch use |
+## Original diagnostic artifact: Shelly status inspector
 
-## Documentation
+I added a small **Python read-only diagnostic helper** for Shelly Gen2+ local RPC devices: [`tools/shelly_diag.py`](tools/shelly_diag.py).
 
-- [System architecture](docs/system-architecture.md)
-- [Implementation approach](docs/implementation.md)
-- [Technical challenges and lessons](docs/challenges-and-lessons.md)
-- [Photos and screenshots: safety guidelines](assets/README.md)
+It reads **device information, Wi-Fi state, uptime and cover/switch status** over local HTTP. It deliberately does not send shutter movement commands, and it avoids printing device IDs / IP addresses. The code is **newly added to the repository and tested with synthetic data only**; it has **not yet been validated against my physical Shelly controller** and cannot diagnose Apple Home connectivity on its own.
 
-## What this repository does **not** claim
+```bash
+python3 tools/shelly_diag.py --demo
+python3 -m unittest discover -s tests -v
+# Only after verifying a compatible, authorized local Shelly device:
+python3 tools/shelly_diag.py --host 192.168.1.50
+```
 
-I did **not** develop the Shelly or Sonoff hardware, create a custom circuit board, write device firmware, or develop an Apple Home application. There is no original application source code in this repository because the main engineering work was **integration, configuration, and testing**.
+The last address is an **example only**. No credentials, IP addresses, or readings from my home are stored here. [Implementation and compatibility notes](docs/implementation.md).
 
-For safety and privacy, I have not included wiring instructions, electrical-panel layouts, Wi-Fi/network identifiers, passwords, pairing codes, serial numbers, home address, or access-control details. Any electrical work must comply with applicable regulations and be performed by appropriately qualified people where required.
+## Apple automation examples
 
-## About me
+<img src="assets/apple-home-automations.png" alt="My Apple Shortcuts automation list with alarm and arrival/departure triggers" width="360">
 
-Electrical Engineering student at Tel Aviv University. Interested in connected hardware, system-level engineering, practical troubleshooting, and the interaction between physical systems and software.
+*Actual Apple automations screen. Some listed automations are disabled.*
+
+I configured event-based routines using Apple's built-in Home / Shortcuts tools: alarm-triggered actions and arrival/departure conditions based on the Apple ecosystem's presence features. This is **configuration, not a custom automation app**.
+
+## Smart water heater
+
+<img src="assets/IMG_1031.jpeg" alt="My Sonoff DIN-rail controller in the household electrical panel" width="460">
+
+*Actual panel photo. I researched the controller and the system; **an electrician performed the electrical installation**. I then configured it for smart-home control. This is not a wiring tutorial.*
+
+## Next validation steps
+
+- Record exact model labels and firmware versions **without publishing serial numbers**.
+- Confirm whether each controller reaches Apple Home via **Matter, native HomeKit or a bridge**, then replace dotted diagram routes with verified links.
+- Collect a redacted diagnostic snapshot before/after a future reproducible failure; distinguish observation from suspected root cause.
+- Run the Python helper against a confirmed compatible Shelly **on an authorized local network** and document results, if it works as expected.
+
+**Scope:** This project illustrates device integration, structured troubleshooting and a newly authored diagnostic tool. It does not claim electrical installation, original Shelly/Sonoff firmware or custom hardware design. Some communications and model details remain unverified.
 
 ---
 
-**Topics:** `smart-home` · `apple-home` · `homekit` · `shelly` · `sonoff` · `hardware-software-integration` · `automation`
+**EE student, Tel Aviv University** · [Full system notes](docs/system-architecture.md) · [Incident](docs/challenges-and-lessons.md) · [Photos](assets/README.md)
