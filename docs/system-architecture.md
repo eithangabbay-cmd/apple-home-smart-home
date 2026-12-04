@@ -1,36 +1,35 @@
-# System Architecture and Scope
+# Architecture — Verified vs. Pending
 
-## Project context
-
-I integrated **Shelly** and **Sonoff** smart-control components into an **Apple Home-centered** smart-home setup. The work covered lighting, motorized shutters, and climate control, while considering both physical switches and software-based control.
-
-## Functional requirements
-
-1. Unified control experience for everyday home functions.
-2. Integration of devices from different vendors.
-3. Lighting, motorized shutters, and climate-control functions.
-4. Preservation of convenient manual controls.
-5. Useful rule-based automations.
-6. Structured diagnosis of connectivity and integration problems.
-
-## Conceptual layers
-
-| Layer | Responsibility |
-| --- | --- |
-| Electrical devices and local controls | Smart modules, controlled loads, wall switches, and physical behavior |
-| Device configuration | Shelly / Sonoff setup, available settings, and ecosystem compatibility |
-| Integrated home experience | Apple Home-centered access and automated behavior |
-
-The actual connection path can vary by model. This diagram is **conceptual**, not a claim that all devices have identical connectivity or direct native HomeKit support.
+The user-facing interface is **Apple Home**, with commercial Shelly, Sonoff and other home-control devices. This is a **logical communication diagram**, not a mains wiring diagram.
 
 ```mermaid
 flowchart LR
-    Switch[Physical controls] --> Devices[Shelly and Sonoff components]
-    Setup[Device setup and integration] --> Devices
-    Apple[Apple Home-centered controls] --> Setup
-    Devices --> Functions[Lights, shutters, climate control]
+    Phone["iPhone / Apple Home"] --> Integr["Apple Home integration"]
+    Network["Home Wi-Fi / LAN"] --- Integr
+    Integr -. "route to verify" .-> Shelly["Shelly 2PM — shutters"]
+    Integr -. "Matter pairing to verify" .-> Mini["Sonoff MINI R4M — lights"]
+    Integr -. "route to verify" .-> Duo["Sonoff two-channel — lights"]
+    Integr -. "route to verify" .-> Boiler["Sonoff DIN-rail — water heater"]
+    Integr -. "route to verify" .-> Sensibo["Sensibo — A/C"]
+    Wall["Physical wall controls"] --> Shelly
+    Wall --> Mini
+    Wall --> Duo
 ```
 
-## Engineering boundaries
+Solid arrows show known user-interface/local-control roles. Dotted lines represent **Apple Home connection paths not yet verified**. A device visible in Apple Home may connect by Matter, native HomeKit or a compatible bridge. Wi-Fi alone does not identify which route was used.
 
-This was integration and configuration of commercially available devices, **not** custom electronics, firmware or application development. No detailed wiring diagrams, installation steps, sensitive configuration or home security information are included. The work described here does not establish who performed regulated electrical installation work.
+## Device inventory
+
+| Reported device | Function | Verification outstanding |
+| --- | --- | --- |
+| Shelly 2PM shutter controller | Motorized shutters | Exact generation / firmware and route to Apple Home |
+| Sonoff MINI R4M | Lighting | Confirm whether it is paired via Matter |
+| Sonoff Duo / 2GS | Two-channel lighting | Exact SKU, integration method |
+| Sonoff DIN-rail controller | Water heater | Exact SKU, ecosystem route |
+| Sensibo | Air conditioning | Model and integration route |
+
+This list reflects previously reported equipment, **not a new physical inspection**. Do not publish IP addresses, MAC addresses, pairing codes, serial numbers or detailed wiring information.
+
+## How to close the gaps
+
+Check physical model labels and firmware; inspect Apple Home accessory details and any vendor/bridge settings; then replace each dashed line with an observed connection path. The electrical-panel installation was performed by an electrician.
