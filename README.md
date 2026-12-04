@@ -2,7 +2,7 @@
 
 **Personal engineering project | Commercial device integration, troubleshooting and local-network diagnostics**
 
-I integrated smart-control modules from multiple vendors into an **Apple Home-centered** home setup. The practical work was configuration, system integration and troubleshooting—not custom PCB or firmware development. This repo documents **three real troubleshooting incidents**, including a confirmed faulty wall switch and an unresolved calibration hypothesis, and includes a small **read-only Python diagnostics utility** developed as a follow-up example.
+I integrated smart-control modules from multiple vendors into an **Apple Home-centered** home setup. The practical work was configuration, system integration and troubleshooting—not custom PCB or firmware development. This repo documents **three real troubleshooting incidents**, including a confirmed faulty wall switch and a successful calibration-led integration, and includes a small **read-only Python diagnostics utility** developed as a follow-up example.
 
 ## What it looks like
 
@@ -32,7 +32,7 @@ Two additional installation problems show how I approached the system as separat
 
 **1. Physical shutter switch did not work, but Shelly app control did.** I tried resetting the module through the app, restarting its circuit, updating software and checking that power reached the switch. The decisive comparison was exchanging the suspect wall switch with a working shutter switch: the control then worked, identifying the **original switch as faulty**. This was a comparative diagnostic process rather than a software bug. (Electrical inspection and switch replacement are tasks for qualified people.)
 
-**2. The Shelly shutter was not connecting to Apple Home.** After other checks did not help, I noticed working demos displayed an exact shutter opening percentage and hypothesized that **cover calibration** might be involved. This is a plausible question about percentage-based position control, **not evidence that calibration is required for Apple Home pairing**. I have not yet documented whether the calibration was completed or whether it resolved the integration issue.
+**2. The Shelly shutter would not connect to Apple Home.** After other checks failed, I noticed that working demonstrations displayed the shutter's precise opening percentage. I hypothesized that the controller might need **cover calibration** to establish its position range. **I performed the calibration, then successfully connected the shutter to Apple Home.** This documents what resolved my specific setup, not proof that calibration is universally required for Apple Home pairing (the actual integration path and device compatibility also matter).
 
 The full observed sequences, conclusions and unresolved questions are in [three troubleshooting case studies](docs/challenges-and-lessons.md).
 
