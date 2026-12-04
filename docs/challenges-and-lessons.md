@@ -23,7 +23,7 @@ These are first-hand incidents from the smart-home installation. Each case disti
 
 > Safety: This is an incident report, **not** instructions for testing live mains wiring or swapping electrical switches. Electrical diagnosis and replacement must be performed by appropriately qualified people.
 
-## Case 2 — Shutter could not be added to Apple Home: calibration hypothesis
+## Case 2 — Calibration followed by successful Apple Home integration
 
 **Symptom:** I could not integrate the Shelly shutter controller into Apple Home.
 
@@ -33,9 +33,11 @@ These are first-hand incidents from the smart-home installation. Each case disti
 
 **Important distinction:** Calibration and Apple Home **pairing/compatibility** are separate concepts. Shelly documents calibration data for its Cover position-control functionality; that does **not** prove that calibration is a prerequisite for Apple Home pairing. The correct Apple Home connection route also depends on the actual Shelly model and its supported integration method.
 
-**Status:** The calibration idea is a documented **engineering hypothesis**. I have not recorded here whether calibration was performed, what it reported, or whether Apple Home pairing then succeeded. Therefore this case is **not claimed as a resolved fault**.
+**Test performed and observed result:** I ran the shutter controller's **calibration** process. **After calibration, I was able to connect the shutter to Apple Home successfully.** This resolved the integration problem in my installation.
 
-**How I would validate it:** Confirm exact Shelly model/firmware and Apple Home integration pathway; check calibration/position-control status, then separately observe whether Apple Home pairing succeeds. Compare the two results without assuming causation.
+**What I concluded:** The sequence supported my practical troubleshooting hypothesis: calibration was followed by successful integration. However, the observation alone does **not** establish that calibration is generally required for Apple Home pairing, or prove which internal condition was blocking the earlier attempts. The exact Shelly model/firmware and integration pathway should be documented before making a broader technical claim.
+
+**Reproducibility / possible follow-up:** Record the exact model, firmware and pairing path, and—if this issue occurs again—compare the before/after calibration status separately from the pairing result.
 
 **Technical reference:** [Shelly Cover RPC documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Cover/) describes the `pos_control` status field for calibrated position control.
 
@@ -59,7 +61,7 @@ These are first-hand incidents from the smart-home installation. Each case disti
 These cases are deliberately different:
 
 - **Case 1:** Local switch failed, but app control worked → isolate the **physical input**.
-- **Case 2:** Apple Home integration failed → form a **testable calibration hypothesis**, while distinguishing position control from pairing.
+- **Case 2:** Apple Home integration failed → hypothesize a missing calibration step → calibrate the shutter → successfully connect to Apple Home; avoid assuming that one observation proves a universal pairing requirement.
 - **Case 3:** Local switches worked, Apple Home failed → isolate the **remote integration/control path**.
 
 The diagnostic work was problem decomposition and comparative testing—not development of new Shelly firmware or electrical hardware.
