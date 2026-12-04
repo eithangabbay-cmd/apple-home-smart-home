@@ -1,40 +1,36 @@
-# Implementation Approach
+# Implementation and Read-Only Diagnostics
 
-This document describes my learning and integration process, not an original codebase.
+## Actual integration work
 
-## 1. Learn the hardware
+The home uses commercially available smart-control modules integrated with Apple Home and built-in Apple Home / Shortcuts automation features. Some captured automation rules are disabled. Electrical installation of the water-heater module was performed by an electrician.
 
-I studied the relevant functions of **Shelly** and **Sonoff** modules, their electrical connection concepts, and how they interact with home loads and physical controls. Understanding how the existing electrical system and the smart components relate was an important part of the project.
+## New technical artifact
 
-## 2. Learn device-side software
+[`tools/shelly_diag.py`](../tools/shelly_diag.py) is a **newly authored Python 3 read-only diagnostics utility** for compatible **Shelly Gen2+ RPC** devices. It is not a custom home-automation app.
 
-I explored the configuration interfaces and supported features of the devices, including control behavior, connectivity, and available settings. This was software **configuration and integration**, not software programming from scratch.
+It uses only these HTTP GET requests:
 
-## 3. Build an Apple Home-centered experience
+- `/rpc/Shelly.GetDeviceInfo`
+- `/rpc/Shelly.GetStatus`
 
-I brought supported home functions together around Apple Home. Integration methods vary depending on the particular device and compatibility pathway, so this documentation does not claim every Shelly or Sonoff model has native HomeKit support.
+It reports device model, generation, Wi-Fi status/RSSI, uptime, and cover or switch states. It does **not** issue movement commands, change settings, reboot devices or publish IP/MAC identifiers.
 
-## 4. Configure automation and control
+```bash
+python3 tools/shelly_diag.py --demo
+python3 -m unittest discover -s tests -v
+# Example only: after confirming a compatible device and local-network authorization
+python3 tools/shelly_diag.py --host 192.168.1.50
+```
 
-I configured event-driven automations using Apple's Home and Shortcuts ecosystem, including:
+The example IP address is a placeholder. The offline demo is **synthetic**, not a measurement from the apartment. The utility has not yet been validated against the physical installed controller, which may differ in generation or authentication settings.
 
-- **iPhone alarm-clock triggers** for wake-up and morning-routine scenarios.
-- **Household arrival/departure conditions**, including when the first person arrives or the last person leaves home.
-- **Location-aware presence**, relying on iPhone Location Services (GPS-based geofencing) and Apple location-sharing settings associated with Find My / Share My Location.
+**Limitations:** Gen1 Shelly devices use a different API; authenticated or unreachable RPC endpoints may fail. A working Shelly local HTTP query does not prove that Apple Home integration is healthy, and a failed query does not establish a root cause. Local HTTP may be unencrypted; use only on a trusted authorized LAN.
 
-I considered how app-based and physical controls should coexist for lights, shutters and climate control. These rules were configured with Apple's built-in automation interfaces; **I did not write a custom automation app or GPS service**. The screenshot shows both enabled and disabled rules and does not prove the exact action list inside each automation.
+The helper is meant to distinguish a device-side status check from the Apple Home interface when diagnosing an incident like [the shutter outage](challenges-and-lessons.md).
 
-The automation screenshot is available in [the main README](../README.md#trigger-based-automation-alarm-and-iphone-location).
+## What remains to validate
 
-## 5. Troubleshoot
-
-Where an action did not work as expected, I examined the behavior at different levels: the device and local switch, the device configuration, connectivity, and the home-control interface.
-
-## Potential future evidence
-
-- A **redacted** Apple Home overview showing device categories.
-- A real example of an automation represented as a logic diagram.
-- A documented troubleshooting case with symptom, diagnosis, and result, after confirming details.
-- Photos of visible devices with no sensitive installation or access details.
-
-No unverified model lists, measurement results or troubleshooting case studies have been added.
+1. Record the actual Shelly 2PM model generation and firmware without publishing serial numbers.
+2. Confirm whether the device exposes the Gen2+ RPC endpoint.
+3. Capture a redacted real device status only with permission and after verification.
+4. Identify the actual Apple Home pairing path for each product.
