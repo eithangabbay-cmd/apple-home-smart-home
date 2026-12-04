@@ -2,7 +2,7 @@
 
 **Personal engineering project | Commercial device integration, troubleshooting and local-network diagnostics**
 
-I integrated smart-control modules from multiple vendors into an **Apple Home-centered** home setup. The practical work was configuration, system integration and troubleshooting—not custom PCB or firmware development. This repo documents one real incident and adds a small **read-only Python diagnostics utility**.
+I integrated smart-control modules from multiple vendors into an **Apple Home-centered** home setup. The practical work was configuration, system integration and troubleshooting—not custom PCB or firmware development. This repo documents **three real troubleshooting incidents**, including a confirmed faulty wall switch and an unresolved calibration hypothesis, and includes a small **read-only Python diagnostics utility** developed as a follow-up example.
 
 ## What it looks like
 
@@ -25,6 +25,16 @@ I integrated smart-control modules from multiple vendors into an **Apple Home-ce
 **What this proves—and does not:** This was a practical isolation and recovery process. It does **not** establish the underlying root cause (firmware, integration or network state would need additional logs and controlled tests).
 
 See the [troubleshooting case study](docs/challenges-and-lessons.md).
+
+## More hands-on fault isolation: switch failure and calibration hypothesis
+
+Two additional installation problems show how I approached the system as separate **motor, controller, physical-input and software-integration** layers:
+
+**1. Physical shutter switch did not work, but Shelly app control did.** I tried resetting the module through the app, restarting its circuit, updating software and checking that power reached the switch. The decisive comparison was exchanging the suspect wall switch with a working shutter switch: the control then worked, identifying the **original switch as faulty**. This was a comparative diagnostic process rather than a software bug. (Electrical inspection and switch replacement are tasks for qualified people.)
+
+**2. The Shelly shutter was not connecting to Apple Home.** After other checks did not help, I noticed working demos displayed an exact shutter opening percentage and hypothesized that **cover calibration** might be involved. This is a plausible question about percentage-based position control, **not evidence that calibration is required for Apple Home pairing**. I have not yet documented whether the calibration was completed or whether it resolved the integration issue.
+
+The full observed sequences, conclusions and unresolved questions are in [three troubleshooting case studies](docs/challenges-and-lessons.md).
 
 ## Hardware inventory (reported devices)
 
@@ -62,9 +72,9 @@ flowchart TB
 
 ## Original diagnostic artifact: Shelly status inspector
 
-I added a small **Python read-only diagnostic helper** for Shelly Gen2+ local RPC devices: [`tools/shelly_diag.py`](tools/shelly_diag.py).
+This repository now includes a small **Python read-only diagnostic helper** for Shelly Gen2+ local RPC devices: [`tools/shelly_diag.py`](tools/shelly_diag.py).
 
-It reads **device information, Wi-Fi state, uptime and cover/switch status** over local HTTP. It deliberately does not send shutter movement commands, and it avoids printing device IDs / IP addresses. The code is **newly added to the repository and tested with synthetic data only**; it has **not yet been validated against my physical Shelly controller** and cannot diagnose Apple Home connectivity on its own.
+It reads **device information, Wi-Fi state, uptime and cover/switch status** over local HTTP. It deliberately does not send shutter movement commands, and it avoids printing device IDs / IP addresses. The code was prepared as a new experimental portfolio artifact with AI assistance and uses synthetic demo/test data only; it has **not yet been validated against my physical Shelly controller** and cannot diagnose Apple Home connectivity on its own.
 
 ```bash
 python3 tools/shelly_diag.py --demo
@@ -96,7 +106,7 @@ I configured event-based routines using Apple's built-in Home / Shortcuts tools:
 - Collect a redacted diagnostic snapshot before/after a future reproducible failure; distinguish observation from suspected root cause.
 - Run the Python helper against a confirmed compatible Shelly **on an authorized local network** and document results, if it works as expected.
 
-**Scope:** This project illustrates device integration, structured troubleshooting and a newly authored diagnostic tool. It does not claim electrical installation, original Shelly/Sonoff firmware or custom hardware design. Some communications and model details remain unverified.
+**Scope:** This project illustrates device integration, structured troubleshooting and an experimental diagnostic tool. It does not claim electrical installation, original Shelly/Sonoff firmware or custom hardware design. Some communications and model details remain unverified.
 
 ---
 
